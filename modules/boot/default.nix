@@ -18,40 +18,23 @@
 
     kernelModules = [
       "kvm-intel"
-      # "ch341"
     ];
 
-#     loader ={
-#       efi = {
-#         canTouchEfiVariables = false;
-#         efiSysMountPoint = "/boot";
-#       };
-#       grub = {
-#         enable = true;
-#         devices = [ "nodev" ];
-#         efiSupport = true;
-#         useOSProber = true;
-#       };
-#     };
     loader = {
       efi = {
-        canTouchEfiVariables = true;
+        canTouchEfiVariables = false;
         efiSysMountPoint = "/boot/efi";
       };
 
       grub = {
         enable = true;
         efiSupport = true;
-        efiInstallAsRemovable = false;
+        efiInstallAsRemovable = true;
         useOSProber = true;
         device = "nodev"; # 绕过必须填devices的断言
       };
     };
 
-    #loader = {
-    #  systemd-boot.enable = true;
-    #  efi.canTouchEfiVariables = true;
-    #};
   };
 
   boot.loader.grub.extraEntries = ''

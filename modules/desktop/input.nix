@@ -6,11 +6,6 @@
     type = "fcitx5";
     fcitx5.addons = with pkgs; [
       (fcitx5-rime.override {
-#         librime = (pkgs.librime.overrideAttrs (oldAttrs: {
-#           buildInputs = oldAttrs.buildInputs ++ [ pkgs.luajit ];
-#         })).override{
-#           plugins = [ librime-lua ];
-#         };
         rimeDataPkgs = with pkgs.nur.repos.linyinfeng.rimePackages;
           withRimeDeps [
             rime-ice

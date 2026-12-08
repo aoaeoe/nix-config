@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... } @ args:
 
 {
-  system.stateVersion = "25.05";
+  system.stateVersion = "26.11";
 
   time = {
     timeZone = "Asia/Shanghai";

@@ -6,19 +6,15 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
     ];
-  # Use the systemd-boot EFI boot loader.
-  #boot.loader.systemd-boot.enable = true;
-  #boot.loader.efi.canTouchEfiVariables = true;
 
   boot.isEfi = true;
   boot.loader.grub = {
     enable = true;
     efiSupport = true;
-    # efiSysMountPoint = "/boot/efi";
-    efiInstallAsRemovable = false;
+    efiInstallAsRemovable = true;
     useOSProber = true;
   };
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.efi.canTouchEfiVariables = false;
 
   boot.loader.grub.extraEntries = ''
     menuentry "Arch Linux" {
@@ -30,17 +26,6 @@
   '';
 
 };
-  #   boot.loader ={
-  #     efi = {
-  #       canTouchEfiVariables = false;
-  #       efiSysMountPoint = "/boot";
-  #     };
-  #     grub = {
-  #       enable = true;
-  #       devices = [ "nodev" ];
-  #       efiSupport = true;
-  #     };
-  #   };
 
   networking.hostName = "evims";   # Define your hostname.
   networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
@@ -50,10 +35,7 @@
 
   # Select internationalisation properties.
   i18n.defaultLocale = "zh_CN.UTF-8";
-  #   i18n.defaultLocale = "en_US.UTF-8";
     console = {
-      # font = "Lat2-Terminus16";
-      # keyMap = "us";
       useXkbConfig = true; # use xkbOptions in tty.
     };
     i18n.extraLocaleSettings = {
@@ -68,13 +50,6 @@
       LC_TIME = "zh_CN.UTF-8";
     };
 
-  #   i18n.supportedLocales = [
-  #     "en_US.UTF-8/UTF-8"
-  #     "zh_CN.UTF-8/UTF-8"
-  #     "zh_TW.UTF-8/UTF-8"
-  #     "zh_HK.UTF-8/UTF-8"
-  #   ];
-
   # Enable the X11 windowing system. If use wayland, services.xserver.enable = false;
   services.xserver.enable = true;
   services.xserver.displayManager.sddm = {
@@ -86,7 +61,6 @@
   ];
 
   # Enable sound.
-  # sound.enable = false;
   services.pulseaudio.enable = false;
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -128,17 +102,9 @@
     alsa-utils
 
     librime
+    clash-verge-rev
   ];
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
   users.users.root.shell = pkgs.fish;
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
@@ -151,7 +117,7 @@
   networking.firewall.enable = false;
   # system.copySystemConfiguration = true;
 
-  system.stateVersion = "25.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
   time.hardwareClockInLocalTime = true;
 
