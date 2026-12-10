@@ -27,5 +27,6 @@
     libepoxy
     appimage-run
     desktop-file-utils
+    kdePackages.spectacle
   ];
 }
