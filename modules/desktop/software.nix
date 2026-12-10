@@ -24,6 +24,7 @@
     # vlc
     # obs-studio
     # ffmpeg
+    libepoxy
     appimage-run
     desktop-file-utils
   ];
