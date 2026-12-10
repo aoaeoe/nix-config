@@ -15,5 +15,8 @@
   services.openssh.enable = true;
   services.openssh.settings.PasswordAuthentication = true;
   programs.clash-verge.enable = true;
-
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
 }

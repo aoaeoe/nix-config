@@ -24,5 +24,7 @@
     # vlc
     # obs-studio
     # ffmpeg
+    appimage-run
+    desktop-file-utils
   ];
 }
