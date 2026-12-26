@@ -18,6 +18,7 @@
     ]))
     alacritty
     ghostty
+    foot
     # tmux
     git # used by nix flakes
     # Disk
